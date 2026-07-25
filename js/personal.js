@@ -232,13 +232,23 @@ function buildMap() {
     label.setAttribute('y', -22);
     label.textContent = n;
 
+    const hitArea = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    hitArea.setAttribute('r', 30);
+    hitArea.setAttribute('fill', 'transparent');
+    hitArea.setAttribute('pointer-events', 'all');
+    g.appendChild(hitArea);
     g.appendChild(ring);
     g.appendChild(dot);
     g.appendChild(label);
     nodeG.appendChild(g);
 
-    g.addEventListener('mouseenter', (e) => highlightNode(n, e));
-    g.addEventListener('mouseleave', () => resetHighlight());
+    g.addEventListener('mouseenter', () => highlightNode(n));
+    g.addEventListener('mouseleave', resetHighlight);
+    g.addEventListener('click', () => highlightNode(n));
+    g.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      highlightNode(n);
+    });
   });
 }
 

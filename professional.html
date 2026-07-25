@@ -62,9 +62,9 @@
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 1.25rem 5%;
-    background: rgba(11, 8, 10, 0.8);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border-bottom: 1px solid var(--border);
   }
 
@@ -231,10 +231,11 @@
     .mobile-menu-btn { display: block; }
     .nav-links {
       position: fixed; top: 0; right: 0; bottom: 0; width: 280px;
-      background: var(--bg-surface); box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+      background: var(--bg); box-shadow: -10px 0 30px rgba(0,0,0,0.5);
       flex-direction: column; align-items: flex-start; padding: 6rem 3rem;
       gap: 2rem; transform: translateX(100%);
       z-index: 100;
+      border-left: 1px solid var(--border);
     }
     .nav-links.active { transform: translateX(0); }
     .nav-cta { display: none; }
@@ -322,7 +323,7 @@
     <h1 class="hero-name">Yashashwini<br><em>Singh.</em></h1>
     <p class="hero-subtitle">Artificial Intelligence &amp; Data Technology · Applied ML</p>
     <p class="hero-description">
-      Bridging the gap between theoretical computational foundations and advanced practical machine learning systems. Architecting adaptive ML engines, real-time analytics optimizations, and scalable enterprise intelligence frameworks.
+      Bridging the gap between theoretical computational foundations and practical machine learning systems. Architecting adaptive ML engines, real-time analytics optimizations, and scalable enterprise intelligence frameworks.
     </p>
     <div class="hero-actions">
       <a href="#projects" class="btn-primary">View Projects</a>
@@ -361,7 +362,7 @@
             Architected an end-to-end autonomous AutoML anomaly detection engine capable of analyzing the statistical profiles of diverse input data streams to map optimal performance models. Formulated online and incremental machine learning loops ensuring streaming stability without resource-heavy full retraining workflows.
           </p>
           <div class="exp-tags">
-            <span class="tag">AutoML</span><span class="tag">Online Learning</span><span class="tag">Systems Design</span><span class="tag">Concept Drift</span><span class="tag">Python</span>
+            <span class="tag">AutoML</span><span class="tag">Online Learning</span><span class="tag">Systems Design</span><span class="tag">Concept Drift</span><span class="tag">Incremental Learning</span>
           </div>
         </div>
       </div>
@@ -375,10 +376,10 @@
           <h3 class="exp-role">Technology Apprentice</h3>
           <div class="exp-company">Morgan Stanley — Data Governance, Quality and Risk</div>
           <p class="exp-desc">
-            Engineered an automated rule recommendation and production generation system fueled by Generative AI paradigms and Fuzzy Matching heuristics. Developed a domain-agnostic enterprise data profiling framework, rewriting hot paths to achieve an 83% reduction in pipeline execution time (from 3 minutes down to 30 seconds for 50 GB workloads).
+            Engineered an automated rule generation system using GenAI and fuzzy matching to streamline production workflows. Additionally, optimized a data profiling framework by rewriting critical hot paths, reducing execution time by 83% (from 3 minutes to 30 seconds for 50 GB workloads).
           </p>
           <div class="exp-tags">
-            <span class="tag">Generative AI</span><span class="tag">Fuzzy Matching</span><span class="tag">Data Governance</span><span class="tag">Performance Tuning</span>
+            <span class="tag">Generative AI</span><span class="tag">Statistical Profiling</span><span class="tag">Data Cataloguing</span><span class="tag">Fuzzy Matching</span>
           </div>
         </div>
       </div>
