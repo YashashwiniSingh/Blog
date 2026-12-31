@@ -56,34 +56,68 @@ const books = [
     title: "East of Eden",
     author: "John Steinbeck",
     reaction: "The best American book I have ever read, I know this is going to be one of my favorites. The writing explores creative feelings inspired by nature or the life of people. A random thought on a Tuesday evening? That is what this book captures perfectly. "
+  },
+  {
+    title: "Two Hussars",
+    author: "Leo Tolstoy",
+    reaction: "Outdated comparison between generations, things change but the uncalled rivalry between generations stays, it's bitter and unnecessary. We should break the cycle."
+  },
+  {
+    title: "A Landlord's Morning",
+    author: "Leo Tolstoy",
+    reaction: "Tolstoy turns an ordinary day on an estate into a close examination of duty, privilege and the uneasy distance between intentions and justice."
+  },
+  {
+    title: "Family Happiness",
+    author: "Leo Tolstoy",
+    reaction: "A perfect story of change in relationship dynamics, honest and marked by the ache of growing apart while growing up. Love in it's many forms always triumphs. "
+  },
+  {
+    title: "The Cossacks",
+    author: "Leo Tolstoy",
+    reaction: "Reminds me of Hemingway's For Whom the Bell Tolls"
+  },
+  {
+    title: "The Principal Upanishads",
+    author: "Dr S Radhakrishnan",
+    reaction: "We are heirs of a greater heritage than most of us are aware of."
+  },
+  {
+    title: "Mrs Dalloway",
+    author: "Virginia Woolf",
+    reaction: "Hoping for a short easy read."
   }
 ];
 
 let activeBook = 0;
 
 function selectBook(idx) {
-  const books_el = document.querySelectorAll('.p-book');
-  const card = document.getElementById('p-book-card');
+  const books_el = document.querySelectorAll('.p-book, .p27-book');
+  const bookElement = Array.from(books_el).find(book => +book.dataset.index === idx);
+  const is2027Book = bookElement.classList.contains('p27-book');
+  const card = document.getElementById(is2027Book ? 'p27-book-card' : 'p-book-card');
 
   if (activeBook === idx && card.classList.contains('active')) {
     card.classList.remove('active');
-    books_el[idx].classList.remove('active');
+    bookElement.classList.remove('active');
     activeBook = -1;
     return;
   }
 
   books_el.forEach(b => b.classList.remove('active'));
-  books_el[idx].classList.add('active');
+  document.querySelectorAll('.p-book-card').forEach(detailCard => detailCard.classList.remove('active'));
+  bookElement.classList.add('active');
   activeBook = idx;
 
   const b = books[idx];
-  document.getElementById('bc-title').textContent = b.title;
-  document.getElementById('bc-author').textContent = b.author;
-  document.getElementById('bc-reaction').textContent = b.reaction;
+  const prefix = is2027Book ? 'p27-bc' : 'bc';
+  document.getElementById(`${prefix}-title`).textContent = b.title;
+  document.getElementById(`${prefix}-author`).textContent = b.author;
+  document.getElementById(`${prefix}-reaction`).textContent = b.reaction;
   card.classList.add('active');
 }
 
-document.querySelectorAll('.p-book').forEach(b => {
+document.querySelectorAll('.p-book, .p27-book').forEach(b => {
   b.addEventListener('click', () => selectBook(+b.dataset.index));
 });
 
@@ -91,12 +125,23 @@ document.querySelectorAll('.p-book').forEach(b => {
 selectBook(0);
 
 /* =====================
+   2027 BOOKCASE SCALING
+===================== */
+const bookcase = document.querySelector('.p27-fit');
+if (bookcase) {
+  const shelf = bookcase.firstElementChild;
+  new ResizeObserver(() => {
+    shelf.style.zoom = bookcase.clientWidth / 1028;
+  }).observe(bookcase);
+}
+
+/* =====================
    MIND MAP
 ===================== */
 const clusters = {
   intellect: { color: '#246800', nodes: ['Philosophy','Technology','Books'] },
-  creative:  { color: '#723dc2', nodes: ['Fashion','Music','Writing'] },
-  lifestyle: { color: '#e80f8a', nodes: ['Travel','Swimming', 'Badminton', 'Chess', 'Cycling'] }
+  creative:  { color: '#723dc2', nodes: ['Fashion','Music','Writing','Sketching'] },
+  lifestyle: { color: '#e80f8a', nodes: ['Travel','Swimming', 'Badminton', 'Chess', 'Cycling', 'Hiking'] }
 };
 
 const tooltips = {
@@ -106,20 +151,22 @@ const tooltips = {
   'Fashion': 'The craft that shapes how we are perceived. and what we stand for on the stage.',
   'Music': 'Pop, Instrumental, Qawalli. Airpods and speakers as ritual objects.',
   'Writing': 'The only way I actually understand what I think and to keep an honest document of life.',
+  'Sketching': 'I want get better at Urban sketching',
   'Travel': 'Slow travel. Long stays. Getting to know a neighborhood.',
   'Swimming': 'An adult hobby that reminds me to keep pushing, all limits are created by the mind.',
   'Badminton': 'A childhood passion, maybe in another universe we would be forever.',
   'Chess': 'A love-hate relationship, mercurial wave of thrill, addiction and sorrow.',
-  'Cycling': 'Started as a habit, aspiring to stay consistent.'
+  'Cycling': 'Started as a habit, aspiring to stay consistent.',
+  'Hiking': 'Latest torturous hobby'
 };
 
 const edges = [
   {a:'Philosophy',b:'Technology',w:2},{a:'Philosophy',b:'Books',w:3},
   {a:'Philosophy',b:'Writing',w:2},{a:'Technology',b:'Fashion',w:1},
-  {a:'Fashion',b:'Writing',w:2},{a:'Fashion',b:'Music',w:1},{a:'Travel',b:'Writing',w:2},
+  {a:'Fashion',b:'Writing',w:2},{a:'Fashion',b:'Music',w:1},{a:'Fashion',b:'Sketching',w:2},{a:'Writing',b:'Sketching',w:2},{a:'Travel',b:'Writing',w:2},
   {a:'Books',b:'Writing',w:3},{a:'Books',b:'Philosophy',w:2},{a:'Music',b:'Writing',w:2},
   {a:'Travel',b:'Swimming',w:1},{a:'Swimming',b:'Cycling',w:1},{a:'Swimming',b:'Badminton',w:1},
-  {a:'Cycling',b:'Badminton',w:1},{a:'Cycling',b:'Travel',w:2},{a:'Chess',b:'Writing',w:1},{a:'Chess',b:'Philosophy',w:1}
+  {a:'Cycling',b:'Badminton',w:1},{a:'Cycling',b:'Travel',w:2},{a:'Cycling',b:'Hiking',w:1},{a:'Travel',b:'Hiking',w:2},{a:'Chess',b:'Writing',w:1},{a:'Chess',b:'Philosophy',w:1}
 ];
 
 const nodeCluster = {};
